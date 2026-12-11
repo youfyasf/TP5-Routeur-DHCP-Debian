@@ -1,0 +1,40 @@
+# Machine : rt-ssir (SSH depuis WSL) - Étape 5
+# Création de wan-eth1, br0 et br0-eth0 avec NetworkManager, puis vérification
+
+ssir@rt-ssir:~$ sudo nmcli connection modify "Connexion filaire 1" connection.id wan-eth1 \
+  connection.interface-name enp0s3 ipv6.method ignore
+ssir@rt-ssir:~$ sudo nmcli connection delete "Connexion filaire 2"
+Connexion « Connexion filaire 2 » (68802996-67fd-3f4e-bdf3-b029cc72af60) supprimée.
+ssir@rt-ssir:~$ sudo nmcli connection add type bridge ifname br0 con-name br0 \
+  ipv4.method manual ipv4.addresses 192.168.51.1/24 ipv6.method ignore bridge.stp no
+Connexion « br0 » (6f1d609c-77f8-4a49-8c6e-24b18534ef56) ajoutée avec succès.
+ssir@rt-ssir:~$ sudo nmcli connection add type ethernet ifname enp0s8 slave-type bridge \
+  master br0 con-name br0-eth0
+Connexion « br0-eth0 » (1ecbb2e3-5602-4360-95ed-d7cec9230502) ajoutée avec succès.
+ssir@rt-ssir:~$ sudo nmcli connection up br0
+Connexion activée (controller waiting for ports) (Chemin D-Bus actif : /org/freedesktop/NetworkManager/ActiveConnection/9)
+ssir@rt-ssir:~$ sudo nmcli connection up br0-eth0
+Connexion activée (chemin D-Bus actif : /org/freedesktop/NetworkManager/ActiveConnection/11)
+
+ssir@rt-ssir:~$ nmcli connection show
+NAME      UUID                                  TYPE      DEVICE
+wan-eth1  f1114f1c-b7b7-31c7-95de-13c370230609  ethernet  enp0s3
+br0       6f1d609c-77f8-4a49-8c6e-24b18534ef56  bridge    br0
+br0-eth0  1ecbb2e3-5602-4360-95ed-d7cec9230502  ethernet  enp0s8
+lo        0b50fafe-a4a8-4ff0-9180-1d0f5638628e  loopback  lo
+
+ssir@rt-ssir:~$ nmcli device status
+DEVICE  TYPE      STATE                  CONNECTION
+enp0s3  ethernet  connecté               wan-eth1
+br0     bridge    connecté               br0
+enp0s8  ethernet  connecté               br0-eth0
+lo      loopback  connecté (en externe)  lo
+
+ssir@rt-ssir:~$ ip -br -c=never a
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+enp0s3           UP             192.168.1.27/24 2a01:cb19:8814:4700:43fc:3577:9f15:a707/64 fe80::bf60:d3d2:9064:9c53/64
+enp0s8           UP
+br0              UP             192.168.51.1/24 fe80::14e5:93ff:fe21:940e/64
+
+ssir@rt-ssir:~$ sudo bridge link
+3: enp0s8: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br0 state forwarding priority 32 cost 100

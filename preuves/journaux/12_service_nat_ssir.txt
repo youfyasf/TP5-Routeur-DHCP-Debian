@@ -1,0 +1,28 @@
+# Machine : rt-ssir - Étapes 9.2 et 9.3
+# Mise en place du script et du service de persistance
+
+ssir@rt-ssir:~$ sudo vi /usr/local/sbin/nat-ssir.sh
+ssir@rt-ssir:~$ sudo chmod +x /usr/local/sbin/nat-ssir.sh
+ssir@rt-ssir:~$ sudo vi /etc/systemd/system/nat-ssir.service
+ssir@rt-ssir:~$ sudo systemctl daemon-reload
+ssir@rt-ssir:~$ sudo systemctl enable --now nat-ssir.service
+Created symlink '/etc/systemd/system/multi-user.target.wants/nat-ssir.service' → '/etc/systemd/system/nat-ssir.service'.
+ssir@rt-ssir:~$ sudo systemctl enable NetworkManager-wait-online.service
+ssir@rt-ssir:~$ sudo systemctl status nat-ssir.service --no-pager
+● nat-ssir.service - NAT et routage SSIR G1
+     Loaded: loaded (/etc/systemd/system/nat-ssir.service; enabled; preset: enabled)
+     Active: active (exited) since Fri 2026-12-11 22:09:07 CET; 288ms ago
+ Invocation: 4c1b122b1eb4430792bcc07886b44379
+   Main PID: 832 (code=exited, status=0/SUCCESS)
+   Mem peak: 1.7M
+        CPU: 36ms
+
+déc. 11 22:09:06 rt-ssir systemd[1]: Starting nat-ssir.service - NAT et routage SSIR G1...
+déc. 11 22:09:07 rt-ssir nat-ssir.sh[833]: net.ipv4.ip_forward = 1
+déc. 11 22:09:07 rt-ssir systemd[1]: Finished nat-ssir.service - NAT et routage SSIR G1.
+
+ssir@rt-ssir:~$ sudo iptables -t nat -L -n -v
+...
+Chain POSTROUTING (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination
+    0     0 MASQUERADE  all  --  *      enp0s3  0.0.0.0/0            0.0.0.0/0

@@ -1,0 +1,7 @@
+# Machine : rt-ssir - Étape 7
+# Bail DHCP attribué à client-ssir
+
+ssir@rt-ssir:~$ cat /var/lib/misc/dnsmasq.leases
+0 08:00:27:59:20:ac 192.168.51.50 client-ssir ff:27:59:20:ac:00:01:00:01:32:ae:ce:96:08:00:27:d5:58:3f
+
+# Champs : expiration (0 = bail illimité), adresse MAC, adresse IP, nom d'hôte, identifiant client DHCP

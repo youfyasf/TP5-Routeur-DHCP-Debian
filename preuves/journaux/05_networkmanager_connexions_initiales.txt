@@ -1,0 +1,25 @@
+# Machine : rt-ssir - Étape 5
+# Après désactivation de enp0s3 dans /etc/network/interfaces et redémarrage :
+# NetworkManager a créé deux connexions automatiques.
+
+ssir@rt-ssir:~$ nmcli connection show
+NAME                 UUID                                  TYPE      DEVICE
+Connexion filaire 1  f1114f1c-b7b7-31c7-95de-13c370230609  ethernet  enp0s3
+Connexion filaire 2  68802996-67fd-3f4e-bdf3-b029cc72af60  ethernet  enp0s8
+lo                   0b50fafe-a4a8-4ff0-9180-1d0f5638628e  loopback  lo
+
+ssir@rt-ssir:~$ cat /etc/network/interfaces
+# This file describes the network interfaces available on your system
+# and how to activate them. For more information, see interfaces(5).
+
+source /etc/network/interfaces.d/*
+
+# The loopback network interface
+auto lo
+iface lo inet loopback
+
+# The primary network interface
+#allow-hotplug enp0s3
+#iface enp0s3 inet dhcp
+# This is an autoconfigured IPv6 interface
+#iface enp0s3 inet6 auto

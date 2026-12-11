@@ -1,0 +1,15 @@
+# Machine : PC hôte Windows 11 (PowerShell) - Étape 0
+# Identification de la carte RJ45 reliée à la Livebox, utilisée pour l'accès par pont VirtualBox
+
+PS C:\Users\yousfi> Get-NetAdapter -Name "Ethernet 2" | Select-Object Name, InterfaceDescription
+
+Name       InterfaceDescription
+----       --------------------
+Ethernet 2 Realtek USB GbE Family Controller
+
+# Extrait de ipconfig (même session) :
+Carte Ethernet Ethernet 2 :
+   Suffixe DNS propre à la connexion. . . : home
+   Adresse IPv4. . . . . . . . . . . . . .: 192.168.1.25
+   Masque de sous-réseau. . . . . . . . . : 255.255.255.0
+   Passerelle par défaut. . . . . . . . . : 192.168.1.1

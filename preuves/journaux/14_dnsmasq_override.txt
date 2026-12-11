@@ -1,0 +1,15 @@
+# Machine : rt-ssir - Étape 10
+# Ordre de démarrage de dnsmasq après NetworkManager et br0 (correctif du 2e document du TP5)
+
+ssir@rt-ssir:~$ sudo mkdir -p /etc/systemd/system/dnsmasq.service.d
+ssir@rt-ssir:~$ sudo vi /etc/systemd/system/dnsmasq.service.d/override.conf
+ssir@rt-ssir:~$ sudo systemctl daemon-reload
+ssir@rt-ssir:~$ systemctl cat dnsmasq | tail -n 5
+
+# /etc/systemd/system/dnsmasq.service.d/override.conf
+[Unit]
+After=NetworkManager.service network-online.target
+Wants=network-online.target
+ssir@rt-ssir:~$ sudo systemctl restart dnsmasq
+ssir@rt-ssir:~$ systemctl is-active dnsmasq
+active

@@ -1,0 +1,26 @@
+# Machine : rt-ssir - Étape 9.1
+# Redémarrage SANS persistance : ip_forward est conservé (fichier sysctl),
+# mais la règle MASQUERADE a disparu.
+
+ssir@rt-ssir:~$ sudo reboot
+ssir@rt-ssir:~$ client_loop: send disconnect: Broken pipe
+yousfi@LAPTOP-IQGT8RPT:~$ ssh ssir@192.168.1.27
+ssh: connect to host 192.168.1.27 port 22: No route to host      <- VM encore en cours de démarrage
+yousfi@LAPTOP-IQGT8RPT:~$ ssh ssir@192.168.1.27
+...
+ssir@rt-ssir:~$ cat /proc/sys/net/ipv4/ip_forward
+1
+ssir@rt-ssir:~$ sudo iptables -t nat -L -n -v
+Chain PREROUTING (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination
+
+Chain INPUT (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination
+
+Chain OUTPUT (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination
+
+Chain POSTROUTING (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination
+
+# Conséquence côté client : voir captures/09_client_echec_apres_reboot_sans_persistance.png

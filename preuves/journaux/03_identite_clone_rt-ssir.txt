@@ -1,0 +1,24 @@
+# Machine : rt-ssir (SSH depuis WSL) - Étape 2
+# Nouvelle identité du clone : nom d'hôte, clés SSH et machine-id régénérés
+
+ssir@debian-base:~$ hostname
+debian-base
+ssir@debian-base:~$ sudo hostnamectl set-hostname rt-ssir
+sudo sed -i 's/debian-base/rt-ssir/' /etc/hosts
+sudo rm /etc/ssh/ssh_host_* && sudo dpkg-reconfigure openssh-server
+sudo truncate -s 0 /etc/machine-id && sudo rm -f /var/lib/dbus/machine-id && sudo systemd-machine-id-setup
+sudo reboot
+[sudo] Mot de passe de ssir :
+sudo: impossible de résoudre l'hôte rt-ssir: Nom ou service inconnu
+Creating SSH2 RSA key; this may take some time ...
+3072 SHA256:f3UI9rgKyeOph6GnTXLPtTt7nJkUi+IVeG1LJrCTrIk root@rt-ssir (RSA)
+Creating SSH2 ECDSA key; this may take some time ...
+256 SHA256:FsOBJhHH9OaUrSZdJ5x0PkWa9sjGWNL1vLjwgXr0R4g root@rt-ssir (ECDSA)
+Creating SSH2 ED25519 key; this may take some time ...
+256 SHA256:ekZzeOncevvyy4K7hFPLx6DoVAuVGKQRRoXzSWhtZm0 root@rt-ssir (ED25519)
+ssh.socket is a disabled or a static unit not running, not starting it.
+Initializing machine ID from random generator.
+client_loop: send disconnect: Broken pipe
+
+# Remarque : l'avertissement "impossible de résoudre l'hôte" est transitoire
+# (nom changé une ligne avant la mise à jour de /etc/hosts).

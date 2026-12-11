@@ -1,0 +1,43 @@
+# Machine : rt-ssir - Étape 6
+# Validation de la configuration dnsmasq, état du service et ports en écoute
+
+ssir@rt-ssir:~$ sudo dnsmasq --test
+dnsmasq: vérification de syntaxe OK.
+
+ssir@rt-ssir:~$ sudo systemctl restart dnsmasq
+ssir@rt-ssir:~$ sudo systemctl status dnsmasq --no-pager
+● dnsmasq.service - dnsmasq - A lightweight DHCP and caching DNS server
+     Loaded: loaded (/usr/lib/systemd/system/dnsmasq.service; enabled; preset: enabled)
+     Active: active (running) since Fri 2026-12-11 20:05:09 CET; 19ms ago
+ Invocation: c02a967f2efe4725917d9183ada03c3e
+       Docs: man:dnsmasq(8)
+    Process: 1294 ExecStartPre=/usr/share/dnsmasq/systemd-helper checkconfig (code=exited, status=0/SUCCESS)
+    Process: 1302 ExecStart=/usr/share/dnsmasq/systemd-helper exec (code=exited, status=0/SUCCESS)
+    Process: 1309 ExecStartPost=/usr/share/dnsmasq/systemd-helper start-resolvconf (code=exited, status=0/SUCCESS)
+   Main PID: 1307 (dnsmasq)
+      Tasks: 1 (limit: 1092)
+     Memory: 724K (peak: 2.4M)
+        CPU: 59ms
+     CGroup: /system.slice/dnsmasq.service
+             └─1307 /usr/sbin/dnsmasq -x /run/dnsmasq/dnsmasq.pid -u dnsmasq -7 /etc/dns…
+
+déc. 11 20:05:08 rt-ssir systemd[1]: Starting dnsmasq.service - dnsmasq - A lightw…er...
+déc. 11 20:05:09 rt-ssir dnsmasq[1307]: demarré, version 2.91 (taille de cache 150)
+déc. 11 20:05:09 rt-ssir dnsmasq[1307]: options à la compilation : IPv6 GNU-getopt…pfile
+déc. 11 20:05:09 rt-ssir dnsmasq-dhcp[1307]: DHCP, plage d'adresses IP 192.168.51.…il 4h
+déc. 11 20:05:09 rt-ssir dnsmasq-dhcp[1307]: DHCP, sockets bound exclusively to int… br0
+déc. 11 20:05:09 rt-ssir dnsmasq[1307]: utilise le serveur de nom 1.1.1.1#53
+déc. 11 20:05:09 rt-ssir dnsmasq[1307]: utilise le serveur de nom 8.8.8.8#53
+déc. 11 20:05:09 rt-ssir dnsmasq[1307]: using only locally-known addresses for ssir.lan
+déc. 11 20:05:09 rt-ssir dnsmasq[1307]: read /etc/hosts - 14 names
+déc. 11 20:05:09 rt-ssir systemd[1]: Started dnsmasq.service - dnsmasq - A lightwe…rver.
+
+ssir@rt-ssir:~$ sudo ss -lunp | grep dnsmasq
+UNCONN 0      0                               127.0.0.1:53        0.0.0.0:*    users:(("dnsmasq",pid=1307,fd=8))
+UNCONN 0      0                            192.168.51.1:53        0.0.0.0:*    users:(("dnsmasq",pid=1307,fd=6))
+UNCONN 0      0                             0.0.0.0%br0:67        0.0.0.0:*    users:(("dnsmasq",pid=1307,fd=4))
+UNCONN 0      0                                   [::1]:53           [::]:*    users:(("dnsmasq",pid=1307,fd=12))
+UNCONN 0      0         [fe80::14e5:93ff:fe21:940e]%br0:53           [::]:*    users:(("dnsmasq",pid=1307,fd=10))
+
+# Constat : DNS sur 192.168.51.1 et en local, DHCP (67) lié à br0 uniquement,
+# aucun socket sur 192.168.1.27 (côté Livebox).

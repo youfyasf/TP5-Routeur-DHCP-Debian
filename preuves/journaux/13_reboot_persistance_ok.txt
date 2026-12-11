@@ -1,0 +1,45 @@
+# Machine : rt-ssir - Étape 9.4
+# Redémarrage AVEC persistance : tout repart sans intervention manuelle
+
+ssir@rt-ssir:~$ sudo reboot
+ssir@rt-ssir:~$ client_loop: send disconnect: Broken pipe
+yousfi@LAPTOP-IQGT8RPT:~$ ssh ssir@192.168.1.27
+...
+ssir@rt-ssir:~$ systemctl status nat-ssir dnsmasq --no-pager
+● nat-ssir.service - NAT et routage SSIR G1
+     Loaded: loaded (/etc/systemd/system/nat-ssir.service; enabled; preset: enabled)
+     Active: active (exited) since Fri 2026-12-11 22:12:21 CET; 8s ago
+ Invocation: c21e595747f1436d80a7dc3093c6fe1e
+    Process: 691 ExecStart=/usr/local/sbin/nat-ssir.sh (code=exited, status=0/SUCCESS)
+   Main PID: 691 (code=exited, status=0/SUCCESS)
+   Mem peak: 1.8M
+        CPU: 21ms
+
+● dnsmasq.service - dnsmasq - A lightweight DHCP and caching DNS server
+     Loaded: loaded (/usr/lib/systemd/system/dnsmasq.service; enabled; preset: enabled)
+     Active: active (running) since Fri 2026-12-11 22:12:21 CET; 8s ago
+ Invocation: 2b489a3939ff4b6197ccfa6f556e9414
+       Docs: man:dnsmasq(8)
+    Process: 690 ExecStartPre=/usr/share/dnsmasq/systemd-helper checkconfig (code=exited, status=0/SUCCESS)
+    Process: 699 ExecStart=/usr/share/dnsmasq/systemd-helper exec (code=exited, status=0/SUCCESS)
+    Process: 708 ExecStartPost=/usr/share/dnsmasq/systemd-helper start-resolvconf (code=exited, status=0/SUCCESS)
+   Main PID: 706 (dnsmasq)
+      Tasks: 1 (limit: 1092)
+     Memory: 2.1M (peak: 3.8M)
+        CPU: 50ms
+     CGroup: /system.slice/dnsmasq.service
+             └─706 /usr/sbin/dnsmasq -x /run/dnsmasq/dnsmasq.pid -u dnsmasq -7 /etc/dnsmasq.d,.dpkg-dis…
+
+ssir@rt-ssir:~$ sudo iptables -t nat -L -n -v
+...
+Chain POSTROUTING (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination
+    0     0 MASQUERADE  all  --  *      enp0s3  0.0.0.0/0            0.0.0.0/0
+
+ssir@rt-ssir:~$ ip -br -c=never a
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+enp0s3           UP             192.168.1.27/24 2a01:cb19:8814:4700:a00:27ff:feb1:c469/64 fe80::a00:27ff:feb1:c469/64
+enp0s8           UP
+br0              UP             192.168.51.1/24 fe80::14e5:93ff:fe21:940e/64
+
+# Côté client : voir captures/12_client_internet_apres_reboot.png (ping 8.8.8.8 réussi)

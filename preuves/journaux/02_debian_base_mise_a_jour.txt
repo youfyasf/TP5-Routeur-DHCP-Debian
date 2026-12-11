@@ -1,0 +1,14 @@
+# Machine : debian-base (SSH depuis PowerShell) - Étape 1
+# Mise à jour du système avant clonage
+
+ssir@debian-base:~$ sudo apt update && sudo apt full-upgrade -y
+[sudo] Mot de passe de ssir :
+Atteint : 1 http://security.debian.org/debian-security trixie-security InRelease
+Atteint : 2 http://deb.debian.org/debian trixie InRelease
+Atteint : 3 http://deb.debian.org/debian trixie-updates InRelease
+Tous les paquets sont à jour.
+Sommaire :
+  Mise à niveau de : 0. Installation de : 0. Supprimé : 0. Non mis à jour : 0
+ssir@debian-base:~$ sudo poweroff
+client_loop: send disconnect: Connection reset
+PS C:\Users\yousfi>

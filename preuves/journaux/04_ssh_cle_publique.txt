@@ -1,0 +1,31 @@
+# Machine : poste d'administration WSL (Ubuntu) -> rt-ssir - Étape 3
+# Authentification SSH par clé publique (aucune clé privée n'est reproduite ici)
+
+yousfi@LAPTOP-IQGT8RPT:~$ ssh-keygen -t rsa -b 4096
+Generating public/private rsa key pair.
+Enter file in which to save the key (/home/yousfi/.ssh/id_rsa):
+Enter passphrase (empty for no passphrase):
+Enter same passphrase again:
+Your identification has been saved in /home/yousfi/.ssh/id_rsa
+Your public key has been saved in /home/yousfi/.ssh/id_rsa.pub
+The key fingerprint is:
+SHA256:+rlHeJFXs3IoW0WM55LH28aIBDh3U5eaBD/14JseCPE yousfi@LAPTOP-IQGT8RPT
+
+yousfi@LAPTOP-IQGT8RPT:~$ ssh-copy-id ssir@192.168.1.27
+/usr/bin/ssh-copy-id: INFO: Source of key(s) to be installed: "/home/yousfi/.ssh/id_rsa.pub"
+/usr/bin/ssh-copy-id: INFO: attempting to log in with the new key(s), to filter out any that are already installed
+/usr/bin/ssh-copy-id: INFO: 1 key(s) remain to be installed -- if you are prompted now it is to install the new keys
+ssir@192.168.1.27's password:
+
+Number of key(s) added: 1
+
+Now try logging into the machine, with: "ssh 'ssir@192.168.1.27'"
+and check to make sure that only the key(s) you wanted were added.
+
+yousfi@LAPTOP-IQGT8RPT:~$ ssh ssir@192.168.1.27
+Linux rt-ssir 6.12.121+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.121-1 (2026-12-06) x86_64
+...
+Last login: Fri Dec 11 19:09:31 2026 from 192.168.1.25
+ssir@rt-ssir:~$
+
+# Résultat : connexion établie sans saisie de mot de passe.
